@@ -26,8 +26,13 @@ updates:
         applies-to: "version-updates"
         patterns:
           - "typescript"
+      # Minor/patch only. Majors match no group, so Dependabot opens each one
+      # as its own PR instead of bundling it in with the safe updates.
       production-dependencies:
         applies-to: "version-updates"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
         patterns:
           - "*"
         exclude-patterns:
